@@ -1,0 +1,149 @@
+{% extends 'myapp/layouts/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    /* enroll-form.css */
+.enroll-form {
+  max-width: 800px;
+  margin: auto;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+.enroll-form label {
+  font-weight: 600;
+}
+.enroll-form .btn-danger {
+  background-color: #FF0A0A;
+  border: none;
+  font-weight: 600;
+}
+.enroll-form .btn-danger:hover {
+  background-color: #e60000;
+}
+.next-step-box h5 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.next-step-box p {
+  font-size: 0.9rem;
+}
+
+</style>
+{% endblock extra_css %}
+
+
+{% block title %}
+    Enroll Form
+{% endblock title %}
+
+{% block content %}
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center text-danger mb-3">Welcome to Your Learning Journey!</h2>
+    <p class="text-center mb-4">Fill out the details below and secure your spot in our upcoming batch.</p>
+
+    {% if success %}
+      <div class="alert alert-success text-center">✅ Enrollment submitted successfully!</div>
+    {% endif %}
+
+    <form method="POST" class="bg-white p-4 rounded shadow enroll-form">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Full Name</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Mobile Number</label>
+          <input type="text" name="mobile" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Mode of Learning</label>
+          <select name="course" class="form-select" required>
+            <option value="">Select</option>
+            <option value="Basic Plan">Basic Plan</option>
+            <option value="Standard Plan">Standard Plan</option>
+            <option value="Premium Plan">Premium Plan</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Mode of Learning</label>
+          <select name="mode" class="form-select" required>
+            <option value="">Select</option>
+            <option value="Online">Online</option>
+            <option value="Offline">Offline</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Preferred Start Date</label>
+          <input type="date" name="start_date" class="form-control" required>
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Additional Notes / Custom Requests</label>
+          <textarea name="notes" rows="4" class="form-control"></textarea>
+        </div>
+        <div class="col-md-12 text-center mt-4">
+          <button type="submit" class="btn btn-danger px-5 py-2 rounded-pill">Submit & Enroll</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center text-danger mb-4">What Happens Next?</h2>
+    <div class="row text-center g-4">
+      <div class="col-md-3 col-6">
+        <div class="next-step-box p-3 bg-white rounded shadow-sm h-100">
+          <h5 class="text-danger">Quick Contact</h5>
+          <p class="text-muted small">Our team will contact you within 24 hours to confirm your enrollment.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="next-step-box p-3 bg-white rounded shadow-sm h-100">
+          <h5 class="text-danger">Payment Details</h5>
+          <p class="text-muted small">Payment details & course materials will be shared via email/WhatsApp.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="next-step-box p-3 bg-white rounded shadow-sm h-100">
+          <h5 class="text-danger">Welcome Kit</h5>
+          <p class="text-muted small">You will receive a welcome kit + course syllabus PDF.</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="next-step-box p-3 bg-white rounded shadow-sm h-100">
+          <h5 class="text-danger">Community Access</h5>
+          <p class="text-muted small">Access to our student community group will be provided before classes begin.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5 text-center">
+      <h4 class="text-dark mb-3">Need Assistance?</h4>
+      <p class="mb-1"><strong>WhatsApp:</strong> <a href="https://wa.me/919000000000" class="text-danger">+91 90000 00000</a></p>
+      <p><strong>Email:</strong> <a href="mailto:academy@liveawarek.com" class="text-danger">academy@liveawarek.com</a></p>
+    </div>
+  </div>
+</section>
+
+
+
+{% endblock content %}
+
+
+
+{% block script %}
+
+{% endblock script %}

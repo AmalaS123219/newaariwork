@@ -1,0 +1,882 @@
+{% extends 'myapp/layouts/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .carousel-item {
+        height: 500px;
+        position: relative;
+    }
+
+    .carousel-item img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+    }
+
+    .banner-content {
+        position: absolute;
+        top: 50%;
+        left: 8%;
+        transform: translateY(-50%);
+        color: #fff;
+        max-width: 550px;
+    }
+
+    .banner-content p {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .banner-content h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+    }
+
+    .banner-content h4 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .banner-btns {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-explore {
+        background: red;
+        color: #fff;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .btn-custom {
+        background: #fff;
+        color: red;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .btn-explore:hover {
+        background: darkred;
+        color: #fff;
+    }
+
+    .btn-custom:hover {
+        background: red;
+        color: #fff;
+    }
+
+    .card {
+        border-radius: 15px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+    }
+
+
+    /* academy_stats.css */
+    .stat-box {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #FF0A0A;
+        /* Bold red */
+        margin-bottom: 10px;
+    }
+
+    .stat-label {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #333;
+    }
+
+    @media (max-width: 768px) {
+        .stat-number {
+            font-size: 2rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+<style>
+    .tab-btn {
+        border: 2px solid #ddd;
+        border-radius: 30px;
+        padding: 10px 25px;
+        background: white;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .tab-btn.active {
+        background: #FF0A0A;
+        color: white;
+        border: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .tab-pane {
+        display: none;
+        /* default hidden */
+        background: #f9f9f9;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .tab-pane.active-pane {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<!-- Our Courses Style  -->
+<style>
+    .course-card {
+        border-radius: 15px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        background: white;
+        transition: transform 0.3s ease;
+    }
+
+    .course-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .course-card img {
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .course-body {
+        padding: 15px;
+    }
+
+    .course-title {
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .course-price {
+        color: #FF0A0A;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .enroll-btn {
+        background: #FF0A0A;
+        color: white;
+        border-radius: 50px;
+        padding: 8px 20px;
+    }
+
+    .details-btn {
+        border: 2px solid #FF0A0A;
+        color: #FF0A0A;
+        border-radius: 50px;
+        padding: 8px 20px;
+    }
+
+    .benefits-section {
+        background: white;
+        padding: 40px 0;
+    }
+
+    .benefit-icon {
+        font-size: 2rem;
+        color: #FF0A0A;
+    }
+
+    .testimonial-section {
+        background: #FFF5F5;
+        padding: 50px 0;
+    }
+
+    .testimonial-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .testimonial-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+
+
+    .testimonial-section {
+        background: #fff5f5;
+    }
+
+    .testimonial-wrapper {
+        position: relative;
+    }
+
+    .testimonials-row {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding: 1rem 2.5rem;
+        /* space for arrow overlap */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .testimonials-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* .testimonials-row::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 6px; } */
+
+    .testimonial-item {
+        min-width: 320px;
+        max-width: 420px;
+        flex: 0 0 auto;
+    }
+
+    .testimonial-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .testimonial-img {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    .testi-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: none;
+        font-size: 26px;
+        line-height: 1;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        cursor: pointer;
+        color: #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .testi-prev {
+        left: 8px;
+    }
+
+    .testi-next {
+        right: 8px;
+    }
+
+    .testi-arrow:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+
+    @media (max-width: 576px) {
+        .testimonials-row {
+            padding: 0.75rem 1rem;
+        }
+
+        .testimonial-item {
+            min-width: 280px;
+        }
+
+        .testi-arrow {
+            width: 38px;
+            height: 38px;
+            font-size: 22px;
+        }
+    }
+
+
+    /* Success Stories */
+    .story-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .story-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .story-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    /* Career Box */
+    .career-box {
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    /* Contact Cards */
+    .contact-card {
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+        background: #fff0f0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        color: #FF0A0A;
+        margin: auto;
+    }
+
+
+.facility img {
+   width: 100%;
+   height: auto;
+  object-fit: cover;
+}
+@media (max-width: 768px) {
+  .facility-card { text-align: center; }
+}
+
+</style>
+<style>
+    .bottom-sec {
+        background-color: #DB265B;
+        padding: 60px 20px;
+    }
+
+    .bottom-sec h3 {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    .bottom-sec p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+
+    .bottom-sec .btn {
+        font-weight: 500;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .bottom-sec .btn-light:hover {
+        background-color: #fff5f7;
+        transform: translateY(-2px);
+    }
+
+    .bottom-sec .btn-outline-light:hover {
+        background-color: #ffffff;
+        color: #DB265B !important;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock extra_css %}
+
+
+{% block title %}
+SVV Academy
+{% endblock title %}
+
+{% block content %}
+<div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+        {% for banner in banner %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+            {% if banner.banner_video %}
+            <!-- Video Background -->
+            <video class="w-100" autoplay loop muted playsinline>
+                <source src="{{ banner.banner_video.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            {% elif banner.banner_image %}
+            <!-- Fallback Image if no video -->
+            <img src="{{ banner.banner_image.url }}" class="d-block w-100" alt="{{ banner.title_text }}">
+            {% else %}
+            <!-- Default if neither uploaded -->
+            <img src="{% static 'default-banner.jpg' %}" class="d-block w-100" alt="Default Banner">
+            {% endif %}
+
+            <!-- Overlay Content -->
+            <div class="banner-content">
+                <!-- <p>{{ banner.small_text }}</p> -->
+                <h1>{{ banner.title_text }}</h1>
+                <h4>{{ banner.subtitle_text }}</h4>
+                <div class="banner-btns">
+                    {% if banner.explore_link %}
+                    <a href="{{ banner.explore_link }}" class="btn-explore">Shop All Collection</a>
+                    {% endif %}
+                    {% if banner.custom_link %}
+                    <a href="{{ banner.custom_link }}" class="btn-custom">Custom Order</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+
+<!-- academy.html -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row text-center">
+            {% for stat in stats %}
+            <div class="col-6 col-md-3 mb-4">
+                <div class="stat-box">
+                    <h2 class="stat-number">{{ stat.number }}</h2>
+                    <p class="stat-label">{{ stat.label }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<div class="container text-center my-4">
+    <!-- Buttons -->
+    <div class="d-flex justify-content-center gap-3">
+        <button class="tab-btn active" data-target="courses">📚 Our Courses</button>
+        <button class="tab-btn" data-target="stories">✨ Success Stories</button>
+        <button class="tab-btn" data-target="facility">🏢 Our Facility</button>
+    </div>
+
+    <!-- Contents -->
+    <div class="tab-content mt-4">
+        <div class="tab-pane active-pane" id="courses">
+            <div class="container my-5">
+                <h2 class="text-center fw-bold">Choose Your Learning Path</h2>
+                <p class="text-center text-muted">✨ From basic stitches to master-level artistry</p>
+
+                <div class="row g-4">
+                    {% for course in courses %}
+                    <div class="col-md-4">
+                        <div class="course-card">
+                            <img src="{{ course.image.url }}" alt="{{ course.title }}">
+                            <div class="course-body">
+                                <h5 class="course-title">{{ course.title }} <small class="text-danger float-end">{{course.duration }}</small></h5>
+                                <p class="course-price">₹{{ course.price }}</p>
+                                <p>{{ course.description }}</p>
+                                <p><i class="fa-solid fa-calendar"></i> {{ course.schedule }}</p>
+                                <ul>
+                                    {% for feature in course.feature_list %}
+                                    <li>{{ feature }}</li>
+                                    {% endfor %}
+                                </ul>
+                                <div class="d-flex justify-content-between mt-3">
+                                    <a href="{% url 'enroll' %}" class="btn enroll-btn">Enroll Now</a>
+                                    <button class="btn details-btn" data-bs-toggle="modal"
+                                        data-bs-target="#courseModal{{ course.id }}">Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="courseModal{{ course.id }}" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">{{ course.title }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <img src="{{ course.image.url }}" class="img-fluid rounded mb-3">
+                                    <p>{{ course.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Student Benefits -->
+            <section class="benefits-section text-center">
+                <h3 class="fw-bold mb-5">Student Benefits</h3>
+                <div class="row justify-content-center mt-4">
+                    {% for benefit in benefits %}
+                    <div class="col-6 col-md-3 mb-4">
+                        <img src="{{ benefit.icon.url }}" alt="icons" width="50">
+                        <h6 class="mt-2">{{ benefit.title }}</h6>
+                        <p class="small text-muted">{{ benefit.description }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+
+
+            <section class="testimonial-section py-5 position-relative">
+                <div class="container">
+                    <h3 class="text-center fw-bold mb-4">What Our Students Say</h3>
+
+                    <!-- Scroll wrapper -->
+                    <div class="testimonial-wrapper position-relative">
+                        <!-- Left Arrow -->
+                        <button class="testi-arrow testi-prev" aria-label="Scroll left" type="button">
+                            ‹
+                        </button>
+
+                        <!-- Scroll container -->
+                        <div class="testimonials-row" id="testimonialsRow" tabindex="0" role="list">
+                            {% for t in review %}
+                            <div class="testimonial-item" role="listitem">
+                                <div class="testimonial-card p-3 d-flex align-items-start">
+                                    <img src="{{ t.student_image.url }}" class="testimonial-img me-3"
+                                        alt="{{ t.student_name }}">
+                                    <div>
+                                        <h6 class="mb-1">{{ t.student_name }}</h6>
+                                        <div class="rating mb-2" aria-hidden="true">
+                                            {% for _ in t.stars %}
+                                            ⭐
+                                            {% endfor %}
+                                        </div>
+                                        <p class="mb-0 small">{{ t.feedback }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Right Arrow -->
+                        <button class="testi-arrow testi-next" aria-label="Scroll right" type="button">
+                            ›
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+
+
+        <div class="tab-pane" id="stories">
+            <!-- Success Stories Section -->
+            <section class="success-stories py-5">
+                <div class="container">
+                    <h3 class="text-center fw-bold">Success Stories</h3>
+                    <p class="text-center text-muted mb-4">✨ Meet our empowered graduates</p>
+
+                    <div class="row g-4 justify-content-center">
+                        {% for s in stories %}
+                        <div class="col-md-4 col-sm-6">
+                            <div class="story-card text-center p-4">
+                                <img src="{{ s.student_image.url }}" class="story-img mb-3" alt="{{ s.student_name }}">
+                                <h5 class="mb-1">{{ s.student_name }}</h5>
+                                <p class="text-danger fw-semibold">{{ s.course_name }}</p>
+                                <p class="small">"{{ s.feedback }}"</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <!-- Career Opportunities Section -->
+            <section class="career-section py-4">
+                <div class="container">
+                    <div class="career-box p-4 shadow-sm bg-white rounded">
+                        <h5 class="text-danger fw-bold text-center mb-3">Career Opportunities After Graduation</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    {% for c in careers|slice:":3" %}
+                                    <li>• {{ c.title }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    {% for c in careers|slice:"3:" %}
+                                    <li>• {{ c.title }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <div class="bottom-sec text-center text-white">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <h3 class="mb-3">🌸 Ready to Start Your Journey?</h3>
+                            <p class="mb-4">
+                                Join hundreds of women who have transformed their lives
+                                through the beautiful art of Aari embroidery.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#" class="btn btn-light rounded-pill shadow-sm px-4">
+                            <i class="fa-solid fa-bag-shopping me-2"></i> Enroll Today
+                        </a>
+
+                        <a href="#" class="btn btn-outline-light rounded-pill shadow-sm px-4">
+                            <i class="fa-solid fa-graduation-cap me-2"></i> Schedule Visit
+                        </a>
+
+                        <a href="#" class="btn btn-outline-light rounded-pill shadow-sm px-4">
+                            <i class="fa-solid fa-graduation-cap me-2"></i> Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Contact Section -->
+            <section class="contact-info-section py-5 mt-5">
+                <div class="container">
+                    <div class="row g-4 text-center justify-content-center">
+                        {% for c in contacts %}
+                        <div class="col-md-4">
+                            <div class="contact-card p-4 shadow-sm">
+                                <div class="icon-circle mb-3">
+                                    <i class="fa-solid fa-{{ c.icon }}"></i>
+                                </div>
+                                <h6 class="fw-bold">{{ c.title }}</h6>
+                                <p class="mb-1 text-muted">{{ c.subtitle }}</p>
+                                <p class="fw-bold text-danger">{{ c.value }}</p>
+                                {% if c.highlight %}
+                                <p class="fw-bold">{{ c.highlight }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+
+        <div class="tab-pane" id="facility">
+
+
+            <!-- Learning Environment Section -->
+            <section class="container py-4">
+                <h3 class="text-center fw-bold">Our Learning Environment</h3>
+                <p class="text-center text-muted mb-4">Modern facilities with traditional values</p>
+
+                <!-- Image Grid -->
+                <div class="row g-3">
+                    {% for img in environment_images %}
+                    <div class="col-6 col-md-4 facility">
+                        <img src="{{ img.image.url }}" class="img-fluid rounded shadow-sm" alt="{{ img.caption }}">
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Facility Features -->
+            <section class="container py-4">
+                <div class="row text-center g-4">
+                    {% for f in features %}
+                    <div class="col-12 col-md-4">
+                        <div class="p-3 rounded shadow-sm h-100">
+                            <img src="{{ f.icon.url }}" alt="icon" width="80">
+                            <h6 class="fw-bold mt-2">{{ f.title }}</h6>
+                            <p class="text-muted small">{{ f.description }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+
+            <div class="bottom-sec text-center text-white mt-5">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <h3 class="mb-3">🌸 Ready to Start Your Journey?</h3>
+                            <p class="mb-4">
+                                Join hundreds of women who have transformed their lives
+                                through the beautiful art of Aari embroidery.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#" class="btn btn-light rounded-pill shadow-sm px-4">
+                            <i class="fa-solid fa-bag-shopping me-2"></i> Enroll Today
+                        </a>
+
+                        <a href="#" class="btn btn-outline-light rounded-pill shadow-sm px-4">
+                            <i class="fa-solid fa-graduation-cap me-2"></i> Schedule Visit
+                        </a>
+
+                        <a href="#" class="btn btn-outline-light rounded-pill shadow-sm px-4">
+                            <i class="fa-solid fa-graduation-cap me-2"></i> Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock content %}
+
+
+{% block script %}
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const buttons = document.querySelectorAll(".tab-btn");
+        const panes = document.querySelectorAll(".tab-pane");
+
+        buttons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                // Remove active class from all buttons
+                buttons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                // Hide all panes
+                panes.forEach(p => p.classList.remove("active-pane"));
+
+                // Show target pane
+                const targetPane = document.getElementById(btn.dataset.target);
+                targetPane.classList.add("active-pane");
+            });
+        });
+    });
+</script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const row = document.getElementById("testimonialsRow");
+        const prevBtn = document.querySelector(".testi-prev");
+        const nextBtn = document.querySelector(".testi-next");
+
+        if (!row) return;
+
+        // Scroll amount = 80% of visible clientWidth
+        function getScrollAmount() {
+            return Math.round(row.clientWidth * 0.8);
+        }
+
+        function updateArrows() {
+            // enable/disable arrows when at ends
+            prevBtn.disabled = row.scrollLeft <= 5;
+            nextBtn.disabled = (row.scrollLeft + row.clientWidth) >= (row.scrollWidth - 5);
+        }
+
+        // click handlers
+        prevBtn.addEventListener("click", () => {
+            row.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener("click", () => {
+            row.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+        });
+
+        // update arrows after scroll (throttle via rAF)
+        let raf = null;
+        row.addEventListener("scroll", () => {
+            if (raf) cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(updateArrows);
+        });
+
+        // initialize
+        updateArrows();
+
+        // also update on resize
+        window.addEventListener("resize", updateArrows);
+
+        // keyboard support when row focused: left/right arrow
+        row.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") { e.preventDefault(); row.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' }); }
+            if (e.key === "ArrowRight") { e.preventDefault(); row.scrollBy({ left: getScrollAmount(), behavior: 'smooth' }); }
+        });
+
+        // Optional: support dragging to scroll on desktop (nice UX)
+        let isDown = false, startX, scrollLeftStart;
+        row.addEventListener('pointerdown', (e) => {
+            isDown = true;
+            row.classList.add('dragging');
+            startX = e.clientX;
+            scrollLeftStart = row.scrollLeft;
+            row.setPointerCapture(e.pointerId);
+        });
+        row.addEventListener('pointermove', (e) => {
+            if (!isDown) return;
+            const dx = e.clientX - startX;
+            row.scrollLeft = scrollLeftStart - dx;
+        });
+        row.addEventListener('pointerup', (e) => { isDown = false; row.releasePointerCapture(e.pointerId); row.classList.remove('dragging'); });
+        row.addEventListener('pointercancel', () => { isDown = false; row.classList.remove('dragging'); });
+
+    });
+</script>
+
+{% endblock script %}

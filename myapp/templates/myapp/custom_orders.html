@@ -1,0 +1,455 @@
+{% extends 'myapp/layouts/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+        .carousel-item {
+        height: 500px;
+        position: relative;
+    }
+
+    .carousel-item img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+    }
+
+    .banner-content {
+        position: absolute;
+        top: 50%;
+        left: 8%;
+        transform: translateY(-50%);
+        color: #fff;
+        max-width: 550px;
+    }
+
+    .banner-content p {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .banner-content h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+    }
+
+    .banner-content h4 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .banner-btns {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-explore {
+        background: red;
+        color: #fff;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .btn-custom {
+        background: #fff;
+        color: red;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .btn-explore:hover {
+        background: darkred;
+        color: #fff;
+    }
+
+    .btn-custom:hover {
+        background: red;
+        color: #fff;
+    }
+
+    .card {
+        border-radius: 15px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+    }
+
+.card-body img {
+  filter: hue-rotate(0deg) saturate(150%) brightness(1.1); /* Optional red tint */
+}
+.card-title {
+  color: #b30000; 
+}
+.card-img-top {
+  height: 250px;
+  object-fit: cover;
+}
+.card-title {
+  font-weight: 600;
+  color: #b30000;
+}
+
+</style>
+
+<style>
+    /* Custom Order Form Styling */
+.custom-form {
+  max-width: 1000px;
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.custom-form h2 {
+  font-weight: 700;
+  color: #FF0A0A;
+}
+
+.custom-form label {
+  font-weight: 600;
+  color: #333;
+}
+
+.custom-form .form-control {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.custom-form .form-check-label {
+  font-weight: 500;
+}
+
+.custom-form .btn-danger {
+  background-color: #FF0A0A;
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.custom-form .btn-danger:hover {
+  background-color: #e60000;
+  transform: scale(1.05);
+}
+
+.custom-form .form-check-input:checked {
+  background-color: #FF0A0A;
+  border-color: #FF0A0A;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .custom-form {
+    padding: 20px;
+  }
+
+  .custom-form h2 {
+    font-size: 1.5rem;
+  }
+
+  .custom-form .btn-danger {
+    width: 100%;
+  }
+}
+
+</style>
+<style>
+  .bottom-sec {
+  background-color: #DB265B;
+  padding: 60px 20px;
+}
+
+.bottom-sec h3 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.bottom-sec p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.bottom-sec .btn {
+  font-weight: 500;
+  transition: all 0.3s ease-in-out;
+}
+
+.bottom-sec .btn-light:hover {
+  background-color: #fff5f7;
+  transform: translateY(-2px);
+}
+
+.bottom-sec .btn-outline-light:hover {
+  background-color: #ffffff;
+  color: #DB265B !important;
+  transform: translateY(-2px);
+}
+
+</style>
+{% endblock extra_css %}
+
+
+{% block title %}
+    Custom Orders
+{% endblock title %}
+
+{% block content %}
+<div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+        {% for banner in banners %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+            {% if banner.banner_video %}
+            <!-- Video Background -->
+            <video class="w-100" autoplay loop muted playsinline>
+                <source src="{{ banner.banner_video.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            {% elif banner.banner_image %}
+            <!-- Fallback Image if no video -->
+            <img src="{{ banner.banner_image.url }}" class="d-block w-100" alt="{{ banner.title_text }}">
+            {% else %}
+            <!-- Default if neither uploaded -->
+            <img src="{% static 'default-banner.jpg' %}" class="d-block w-100" alt="Default Banner">
+            {% endif %}
+
+            <!-- Overlay Content -->
+            <div class="banner-content">
+                <!-- <p>{{ banner.small_text }}</p> -->
+                <h1>{{ banner.title_text }}</h1>
+                <h4>{{ banner.subtitle_text }}</h4>
+                <div class="banner-btns">
+                    {% if banner.explore_link %}
+                    <a href="{{ banner.explore_link }}" class="btn-explore">Shop All Collection</a>
+                    {% endif %}
+                    {% if banner.custom_link %}
+                    <a href="{{ banner.custom_link }}" class="btn-custom">Custom Order</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<!-- home.html -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-3">Why Choose Custom Embroidery?</h2>
+    <p class="mb-5">Your special moments deserve unique designs.</p>
+    <div class="row">
+      {% for benefit in benefits %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <img src="{{ benefit.icon.url }}" alt="{{ benefit.title }}" class="mb-3" style="width: 50px;">
+              <h5 class="card-title">{{ benefit.title }}</h5>
+              <p class="card-text">{{ benefit.description }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+<!-- custom_orders.html -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center text-danger mb-4">Custom Garment Order Form</h2>
+    <form method="POST" enctype="multipart/form-data" class="custom-form">
+      {% csrf_token %}
+      <div class="row g-3">
+        <!-- Customer Info -->
+         <h4 style="color: #FF0A0A;">Customer Information</h4>
+        <div class="col-md-6">
+          <label class="form-label">Full Name *</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Email Address *</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Phone / WhatsApp *</label>
+          <input type="tel" name="phone" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Location (City, Country)</label>
+          <input type="text" name="location" class="form-control">
+        </div>
+
+        <!-- Order Details -->
+         <h4 style="color: #FF0A0A;">Order Details</h4>
+        <div class="col-md-6">
+          <label class="form-label">Garment Type</label>
+          <input type="text" name="garment_type" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Fabric Type</label>
+          <input type="text" name="fabric_type" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Preferred Color(s)</label>
+          <input type="text" name="colors" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Occasion</label>
+          <input type="text" name="occasion" class="form-control">
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Upload Your Reference Design</label>
+          <input type="file" name="design_reference" class="form-control">
+        </div>
+
+        <!-- Customization -->
+         <h4 style="color: #FF0A0A;">Customization Preferences</h4>
+
+        <div class="col-md-12">
+          <label class="form-label">Embroidery Style</label><br>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="embroidery_style" value="Zari Work">
+            <label class="form-check-label">Aari Work</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="embroidery_style" value="Sequin Work">
+            <label class="form-check-label">Sequin Work</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="embroidery_style" value="Beads / Pearls">
+            <label class="form-check-label">Beads / Pearls</label>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Budget Range *</label>
+          <input type="text" name="budget" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Delivery Date *</label>
+          <input type="date" name="delivery_date" class="form-control" required>
+        </div>
+
+        <!-- Notes -->
+        <div class="col-md-12">
+          <label class="form-label"><h4 style="color: #FF0A0A;">Additional Notes</h4></label>
+          <textarea name="notes" rows="4" class="form-control"></textarea>
+        </div>
+
+        <!-- Confirmation -->
+        <div class="col-md-12">
+         <h4 style="color: #FF0A0A;">Confirmation</h4>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" required>
+            <label class="form-check-label">I confirm that the provided details are correct.</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" required>
+            <label class="form-check-label">I agree to SVV Anil Work’s custom order policy.</label>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="col-md-12 text-center mt-4">
+          <button type="submit" class="btn btn-danger px-5 py-2 rounded-pill">Submit Enquiry</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+
+
+<!-- creation_process.html -->
+<section class="py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="mb-3">How We Create Your Perfect Piece</h2>
+    <p class="mb-5">Love, tradition, and modern elegance—woven into every step.</p>
+    <div class="row">
+      {% for step in steps %}
+        <div class="col-md-3 mb-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <img src="{{ step.icon.url }}" alt="{{ step.title }}" class="mb-3" style="width: 80px;">
+              <h5 class="card-title">{{ step.title }}</h5>
+              <p class="card-text">{{ step.description }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- portfolio.html -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-3">Our Custom Work Portfolio</h2>
+    <p class="mb-5">See the beautiful custom pieces we've created for our clients</p>
+    <div class="row">
+      {% for item in portfolio %}
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card border-0 shadow-sm h-100">
+            <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.title }}">
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+
+<div class="bottom-sec text-center text-white">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h3 class="mb-3">🌸 Ready to Create Your Masterpiece?</h3>
+        <p class="mb-4">
+          Let's bring your vision to life with our expert craftsmanship and personalized service.
+        </p>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="#" class="btn btn-light rounded-pill shadow-sm px-4">
+        <i class="fa-solid fa-bag-shopping me-2"></i> Submit Order Request
+      </a>
+
+      <a href="#" class="btn btn-outline-light rounded-pill shadow-sm px-4">
+        <i class="fa-solid fa-graduation-cap me-2"></i>  Call for Consultation
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
+
+
+{% block script %}
+
+{% endblock script %}

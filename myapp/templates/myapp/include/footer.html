@@ -1,0 +1,60 @@
+{% load static %}
+
+<footer class="footer bg-dark text-light pt-5 pb-3">
+  <div class="container">
+    <div class="row gy-4">
+      
+      <!-- Logo & Location -->
+      <div class="col-12 col-md-4">
+        <div class="d-flex align-items-center mb-2">
+          <img src="{% static 'images/logo.png' %}" alt="SVV Aari Work" class="me-2" style="height: 120px;">
+          <h5 class="fw-bold m-0 text-white">SVV Aari Work</h5>
+        </div>
+        <p class="mb-1">Kamarajar vaniga valagam, <br>
+                        Sivagurunathapuram, Surandai, <br>
+                        Tamil Nadu 627859</p>
+        <p class="mb-0"><i class="fa-solid fa-heart" style="color: rgb(237, 97, 132);"></i> Handcrafted by Women, for Women</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-6 col-md-2">
+        <h6 class="fw-bold mb-3 text-white">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'aboutus' %}" class="footer-link">About Us</a></li>
+          <li><a href="{% url 'collection' %}" class="footer-link">Collections</a></li>
+          <li><a href="{% url 'academy' %}" class="footer-link">Academy</a></li>
+          <li><a href="{% url 'custom_orders' %}" class="footer-link">Custom Orders</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="col-6 col-md-2">
+        <h6 class="fw-bold mb-3 text-white">Services</h6>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'gallery' %}" class="footer-link">Gallery</a></li>
+          <li><a href="{% url 'contact_us' %}" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-12 col-md-4">
+        <h6 class="fw-bold mb-3 text-white">Contact</h6>
+        <p class="mb-1"><i class="bi bi-envelope me-2"></i> Svvaariwork@gmail.com</p>
+        <p class="mb-2"><i class="bi bi-telephone me-2"></i> +91 97901 17288</p>
+        <div class="d-flex gap-3 mx-3">
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <!-- Copyright -->
+    <div class="text-center small">
+      &copy; 2024 SVV Aari Work. All rights reserved.
+    </div>
+  </div>
+</footer>

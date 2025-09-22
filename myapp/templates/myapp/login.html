@@ -1,0 +1,43 @@
+{% extends 'myapp/layouts/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+
+{% endblock extra_css %}
+
+
+{% block title %}   
+    Login Page
+{% endblock title %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center text-danger mb-4">Welcome Back</h2>
+    <form method="POST" class="custom-form bg-white p-4 rounded shadow">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input type="text" name="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <div class="form-check mb-3">
+        <input type="checkbox" class="form-check-input" id="remember">
+        <label class="form-check-label" for="remember">Remember me</label>
+      </div>
+      <button type="submit" class="btn btn-danger w-100">Login</button>
+      <p class="text-center mt-3">Don't have an account? <a href="{% url 'signup' %}">Sign Up</a></p>
+    </form>
+  </div>
+</section>
+
+{% endblock content %}
+
+
+
+{% block script %}
+
+{% endblock script %}

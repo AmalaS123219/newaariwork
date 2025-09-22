@@ -1,0 +1,355 @@
+{% extends 'myapp/layouts/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .carousel-item {
+        height: 500px;
+        position: relative;
+    }
+
+    .carousel-item img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+    }
+
+    .banner-content {
+        position: absolute;
+        top: 50%;
+        left: 8%;
+        transform: translateY(-50%);
+        color: #fff;
+        max-width: 550px;
+    }
+
+    .banner-content p {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .banner-content h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+    }
+
+    .banner-content h4 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .banner-btns {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-explore {
+        background: red;
+        color: #fff;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .btn-custom {
+        background: #fff;
+        color: red;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .btn-explore:hover {
+        background: darkred;
+        color: #fff;
+    }
+
+    .btn-custom:hover {
+        background: red;
+        color: #fff;
+    }
+
+    .card {
+        border-radius: 15px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+    }
+
+    /* products section  */
+
+    .basic-card {
+        background-color: #f5f5dc;
+        color: #333;
+    }
+
+    .medium-card {
+        background-color: #d4af37;
+        color: #fff;
+    }
+
+    .premium-card {
+        background-color: #800000;
+        color: #fff;
+    }
+
+    .card ul {
+        padding-left: 20px;
+    }
+
+
+.product-description {
+  font-size: 15px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.p-image{
+    height: 300px;
+}
+
+</style>
+
+<style>
+    /* styles.css */
+    .basic-card {
+        background: linear-gradient(90deg, #FEFCE8, #FEF9C3);
+        color: #333;
+    }
+
+    .basic-card h4 {
+        background-color: #CA8A04;
+        color: white;
+    }
+
+    .basic-card p {
+        color: #CA8A04;
+        font-weight: bold;
+    }
+
+    .medium-card {
+        background-color: #E5E7EB;
+        /* Gold */
+        color: #333;
+    }
+
+    .medium-card h4 {
+        background-color: #9333EA;
+        color: white;
+    }
+
+    .medium-card p {
+        color: #9333EA;
+        font-weight: bold;
+    }
+
+    .premium-card {
+        background: linear-gradient(90deg, #E8B4B8, #f47a8ed8);
+        color: #333;
+    }
+
+    .premium-card h4 {
+        background-color: #FF0A0A;
+        color: white;
+    }
+
+    .premium-card p {
+        color: #FF0A0A;
+        font-weight: bold;
+    }
+
+    .card ul {
+        padding-left: 20px;
+    }
+</style>
+{% endblock extra_css %}
+
+
+{% block title %}
+Collections Pages
+{% endblock title %}
+
+{% block content %}
+<div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+        {% for banner in collection %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+            {% if banner.banner_video %}
+            <!-- Video Background -->
+            <video class="w-100" autoplay loop muted playsinline>
+                <source src="{{ banner.banner_video.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            {% elif banner.banner_image %}
+            <!-- Fallback Image if no video -->
+            <img src="{{ banner.banner_image.url }}" class="d-block w-100" alt="{{ banner.title_text }}">
+            {% else %}
+            <!-- Default if neither uploaded -->
+            <img src="{% static 'default-banner.jpg' %}" class="d-block w-100" alt="Default Banner">
+            {% endif %}
+
+            <!-- Overlay Content -->
+            <div class="banner-content">
+                <!-- <p>{{ banner.small_text }}</p> -->
+                <h1>{{ banner.title_text }}</h1>
+                <h4>{{ banner.subtitle_text }}</h4>
+                <div class="banner-btns">
+                    {% if banner.explore_link %}
+                    <a href="{{ banner.explore_link }}" class="btn-explore">Shop All Collection</a>
+                    {% endif %}
+                    {% if banner.custom_link %}
+                    <a href="{{ banner.custom_link }}" class="btn-custom">Custom Order</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<!-- Cards Sections  -->
+<div class="container py-5">
+    <h2 class="text-center mb-4">Our Collections</h2>
+    <p class="text-center mb-5">Discover the perfect embroidery for every occasion.</p>
+    <div class="row">
+        {% for item in cards %}
+        <div class="col-md-4 mb-4 text-center">
+            <div class="card {{ item.category }}-card h-100">
+                <div class="card-body">
+                    <img src="{{ item.icon.url }}" alt="icons"><br>
+                    <h5 class="card-title">{{ item.title }}</h5>
+                    <p class="card-text">{{ item.tagline }}</p>
+                    <ul style="text-align: start; margin-left: 50px;">
+                        {% for feature in item.get_features_list %}
+                        <li>{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                    <h4 class="btn mt-3">{{ item.button_text }}</h4>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+<!-- products section  -->
+
+<div class="container py-5">
+    <div class="row">
+        {% for category in categories %}
+        <div class="col-12 mb-4">
+            <h4 class="text-capitalize text-center" style="font-size: 28px;">{{ category }} Collection</h4>
+            <div class="row">
+                {% for product in products %}
+                {% if product.category == category %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 {{ category }}-card">
+                        <img src="{{ product.image.url }}" class="card-img-top p-image" alt="{{ product.name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text"><strong>{{ product.price }}</strong></p>
+
+                            <!-- FEATURES VISIBLE INITIALLY -->
+                            <ul class="feature-list">
+                                {% for feature in product.feature_list %}
+                                <li>{{ feature }}</li>
+                                {% endfor %}
+                            </ul>
+
+                            <!-- DESCRIPTION HIDDEN INITIALLY -->
+                            {% if product.description %}
+                            <p class="product-description d-none" style="color: #FF0A0A;">{{ product.description }}</p>
+                            {% endif %}
+
+                            <div class="d-flex text-center justify-content-center align-items-center">
+                                <a href="{% url 'custom_orders' %}" class="btn" style="background-color: #FF0A0A; width: 150px;">Order Now</a>
+                                <button class="btn details-btn mx-2"
+                                    style="border: 2px solid #FF0A0A; color: #FF0A0A; border-radius: 10px; width: 150px;">
+                                    Details
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+
+<section class="py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="mb-3">How We Create Your Perfect Piece</h2>
+    <p class="mb-5">Love, tradition, and modern elegance—woven into every step.</p>
+    <div class="row">
+      {% for step in steps %}
+        <div class="col-md-3 mb-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <img src="{{ step.icon.url }}" alt="{{ step.title }}" class="mb-3" style="width: 80px;">
+              <h5 class="card-title">{{ step.title }}</h5>
+              <p class="card-text">{{ step.description }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+{% endblock content %}
+
+
+{% block script %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".details-btn").forEach(button => {
+        button.addEventListener("click", function () {
+            const cardBody = this.closest(".card-body");
+            const featureList = cardBody.querySelector(".feature-list");
+            const description = cardBody.querySelector(".product-description");
+
+            if (!description) return; // if no description, do nothing
+
+            // Toggle
+            if (description.classList.contains("d-none")) {
+                // Hide features, show description
+                featureList.classList.add("d-none");
+                description.classList.remove("d-none");
+                this.textContent = "Hide Details";
+            } else {
+                // Show features back, hide description
+                featureList.classList.remove("d-none");
+                description.classList.add("d-none");
+                this.textContent = "Details";
+            }
+        });
+    });
+});
+</script>
+
+{% endblock script %}

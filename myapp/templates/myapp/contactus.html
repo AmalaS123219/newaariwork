@@ -1,0 +1,368 @@
+{% extends 'myapp/layouts/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .carousel-item {
+        height: 500px;
+        position: relative;
+    }
+
+    .carousel-item img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+    }
+
+    .banner-content {
+        position: absolute;
+        top: 50%;
+        left: 8%;
+        transform: translateY(-50%);
+        color: #fff;
+        max-width: 550px;
+    }
+
+    .banner-content p {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .banner-content h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+    }
+
+    .banner-content h4 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .banner-btns {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-explore {
+        background: red;
+        color: #fff;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .btn-custom {
+        background: #fff;
+        color: red;
+        padding: 10px 22px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+
+    .btn-explore:hover {
+        background: darkred;
+        color: #fff;
+    }
+
+    .btn-custom:hover {
+        background: red;
+        color: #fff;
+    }
+
+    .card {
+        border-radius: 15px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+    }
+
+
+
+    .studio-title {
+  font-weight: bold;
+  color: #343a40;
+}
+
+.contact-card {
+  border: none;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #007bff;
+}
+
+.card {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: none;
+  border-radius: 10px;
+}
+
+.card-body {
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.cards{
+        background-color: white;
+        border: 1px solid gray;
+        border-radius: 25px;
+        box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+    }
+
+</style>
+
+
+{% endblock extra_css %}
+
+
+{% block title %}
+    Contact Us
+{% endblock title %}
+
+{% block content %}
+
+<div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+        {% for banner in about_banners %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+            {% if banner.banner_video %}
+            <!-- Video Background -->
+            <video class="w-100" autoplay loop muted playsinline>
+                <source src="{{ banner.banner_video.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            {% elif banner.banner_image %}
+            <!-- Fallback Image if no video -->
+            <img src="{{ banner.banner_image.url }}" class="d-block w-100" alt="{{ banner.title_text }}">
+            {% else %}
+            <!-- Default if neither uploaded -->
+            <img src="{% static 'default-banner.jpg' %}" class="d-block w-100" alt="Default Banner">
+            {% endif %}
+
+            <!-- Overlay Content -->
+            <div class="banner-content">
+                <h1>{{ banner.title_text }}</h1>
+                <h4>{{ banner.subtitle_text }}</h4>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+
+  <div class="container py-5">
+    <div class="row text-center mb-4">
+      <h2 class="studio-title">SV Aari Work Studio</h2>
+    </div>
+    <div class="row g-4">
+      <!-- Get in Touch -->
+      <div class="col-md-4">
+        <div class="card contact-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">📞 Get in Touch</h5>
+            <p><strong>WhatsApp:</strong></p>
+            <p>+91 90000 00000</p>
+            <p>+91 98978 06756</p>
+            <p><strong>Mobile:</strong> 8876549305</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Our Address -->
+      <div class="col-md-4">
+        <div class="card contact-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">📍 Our Address</h5>
+            <p>SV Aari Work Studio</p>
+            <p>123, Fashion Street</p>
+            <p>Chennai, Tamil Nadu - 600001</p>
+            <p>India</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Us -->
+      <div class="col-md-4">
+        <div class="card contact-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">📧 Email Us</h5>
+            <p>info@svaariwork.com</p>
+            <p>academy@svaariwork.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- form sections  -->
+
+
+  <div class="container py-5">
+    <div class="row g-4">
+      <!-- Contact Form -->
+    <div class="col-lg-6">
+  <h3 class="mb-4">📨 Send us a Message</h3>
+
+  <!-- Success / Error Messages -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="name" class="form-label">Your Name *</label>
+      <input type="text" class="form-control" id="name" name="name" required>
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email Address *</label>
+      <input type="email" class="form-control" id="email" name="email" required>
+    </div>
+    <div class="mb-3">
+      <label for="phone" class="form-label">Phone Number</label>
+      <input type="tel" class="form-control" id="phone" name="phone">
+    </div>
+    <div class="mb-3">
+      <label for="service" class="form-label">Service Type</label>
+      <select class="form-select" id="service" name="service">
+        <option selected>General Inquiry</option>
+        <option>Business Consulting</option>
+        <option>Educational Services</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="subject" class="form-label">Subject *</label>
+      <input type="text" class="form-control" id="subject" name="subject" required>
+    </div>
+    <div class="mb-3">
+      <label for="message" class="form-label">Message & Inquiry</label>
+      <textarea class="form-control" id="message" name="message" rows="5" maxlength="500" oninput="updateCharCount()" required></textarea>
+      <div class="text-end"><small id="charCount">0/500 characters</small></div>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+
+
+
+      <!-- Business Info & Map -->
+      <div class="col-lg-6">
+        <div class="mb-4">
+          <!-- <iframe
+            src=""
+            width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy">
+          </iframe> -->
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3786.992811851983!2d77.41745937483226!3d8.978072791081285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b04276449af9515%3A0x8b50162c98ff1672!2sSVV%20AARI%20%26%20TAILORING%20INSTITUTE!5e1!3m2!1sen!2sin!4v1758014762940!5m2!1sen!2sin" width="100%" height="450" style="border:0; margin-top: 20px;"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="card">
+          <div class="card-body text-center"  style="background-color: #FDF6E3;">
+            <h5>🕒 Working Hours</h5>
+            <ul class="list-unstyled">
+              <li>Monday - Saturday: 9:00 AM – 7:00 PM</li>
+              <li>Sunday: 10:00 AM – 5:00 PM</li>
+              <li>Academy Classes: Mon-Fri, 10 AM – 4 PM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <section class="faq-section py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="faq-title" style="color: #FF0A0A;">📌 Frequently Asked Questions</h2>
+        <p class="faq-subtitle">Didn’t find your question? Send us a message, and we’re happy to help!</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- FAQ Item -->
+        <div class="col-md-12 cards">
+          <div class="faq-box p-4">
+            <h5>🧵 How long does custom embroidery take?</h5>
+            <p>Custom orders typically take 2–4 weeks depending on complexity. Bridal wear may take 4–6 weeks for intricate designs.</p>
+          </div>
+        </div>
+
+        <div class="col-md-12 cards" >
+          <div class="faq-box p-4">
+            <h5>🏠 Can I visit your workshop?</h5>
+            <p>Yes! We welcome visitors to our studio. Please call ahead to schedule an appointment so we can give you our full attention.</p>
+          </div>
+        </div>
+
+        <div class="col-md-12 cards ">
+          <div class="faq-box p-4">
+            <h5>🌍 Do you offer international shipping?</h5>
+            <p>Currently, we ship within India. For international orders, please contact us directly and we’ll try our best to accommodate.</p>
+          </div>
+        </div>
+
+        <div class="col-md-12 cards">
+          <div class="faq-box p-4">
+            <h5>🎓 How do I join SVV Academy?</h5>
+            <p>You can join the academy by either emailing or calling us. We offer beginners to advanced courses with flexible timings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+{% endblock content %}
+
+
+{% block script %}
+<script>
+  function updateCharCount() {
+    const message = document.getElementById("message");
+    const charCount = document.getElementById("charCount");
+    charCount.textContent = `${message.value.length}/500 characters`;
+  }
+</script>
+{% endblock script %}
